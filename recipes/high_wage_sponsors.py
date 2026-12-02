@@ -1,0 +1,12 @@
+"""Sponsors whose median offered wage is $100K or more.
+
+    python recipes/high_wage_sponsors.py
+    python recipes/high_wage_sponsors.py --list /data/h1b-sponsors/tier/100k-plus-median-wage/software-engineers
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from specstream_lists import recipe  # noqa: E402
+
+recipe('/data/h1b-sponsors/tier/100k-plus-median-wage', ['Employer', 'City', 'State', 'Certified H-1B cases', 'Certified PERM cases', 'Median offered wage', 'Top job titles'])
